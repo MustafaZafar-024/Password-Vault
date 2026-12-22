@@ -35,11 +35,12 @@ def _dosbox_path():
     raise AssemblyBridgeError("DOSBox not found; set DOSBOX_EXE to its full path.")
 
 
-def _field(value, maximum=31):
+def _field(value, maximum=31, allow_empty=False):
     value = str(value)
-    if not value or len(value) > maximum:
-        raise AssemblyBridgeError(f"Input must contain 1 to {maximum} characters.")
-    if any(ord(ch) < 32 or ch in "|\\r\\n" for ch in value):
+    if (not value and not allow_empty) or len(value) > maximum:
+        minimum = 0 if allow_empty else 1
+        raise AssemblyBridgeError(f"Input must contain {minimum} to {maximum} characters.")
+    if any(ord(ch) < 32 or ch == "|" for ch in value):
         raise AssemblyBridgeError("Input contains a reserved protocol character.")
     try:
         value.encode("ascii")
@@ -117,7 +118,7 @@ def execute(operation, **fields):
         if key not in fields:
             raise AssemblyBridgeError("Missing field: " + key)
         maximum = 10 if operation == "add" else 31
-        value = _field(fields[key], maximum)
+        value = _field(fields[key], maximum, allow_empty=(operation == "login"))
         if operation == "delete" and (not value.isdigit() or int(value) > 4):
             raise AssemblyBridgeError("Invalid account index.")
         parts.append(value)
