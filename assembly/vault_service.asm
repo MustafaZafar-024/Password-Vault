@@ -372,16 +372,17 @@ encrypt_field proc
  push ax
  push cx
  push si
- mov cx,10
+ push bp
+ mov bp,10
 ef_loop:
  lodsb
  xor al,KEY
  mov cl,3
  rol al,cl
  mov [si-1],al
- ; CX is loop count, preserve via separate counter not CL
- ; This service uses ten fixed iterations below.
- loop ef_loop
+ dec bp
+ jnz ef_loop
+ pop bp
  pop si
  pop cx
  pop ax
@@ -393,14 +394,17 @@ decrypt_field proc
  push cx
  push si
  push di
- mov cx,10
+ push bp
+ mov bp,10
 df_loop:
  lodsb
  mov cl,3
  ror al,cl
  xor al,KEY
  stosb
- loop df_loop
+ dec bp
+ jnz df_loop
+ pop bp
  pop di
  pop si
  pop cx
