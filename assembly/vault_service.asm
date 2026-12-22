@@ -1,5 +1,5 @@
 ; BookLoop-style request/response 8086 service for Password Vault
-; Compile with emu8086 as EXE and save as assembly\\VAULTSV.EXE.
+; Compile with emu8086 as EXE and save as assembly\VAULTSV.EXE.
 ; Request: LOGIN|password / ADD|name|password / VIEW / DELETE|index / LOGOUT
 ; Response is a pipe-delimited transport record; Python only converts it to JSON.
 .model small
@@ -13,10 +13,10 @@ DBSIZE EQU 101
 KEY EQU 5Ah
 
 .data
-reqPath db '..\\REQUEST.TXT',0
-resPath db '..\\RESPONSE.TXT',0
-dbPath db '..\\DATA.DAT',0
-secPath db '..\\SECURITY.DAT',0
+reqPath db '..\REQUEST.TXT',0
+resPath db '..\RESPONSE.TXT',0
+dbPath db '..\DATA.DAT',0
+secPath db '..\SECURITY.DAT',0
 master db 'vault123',0
 reqBuf db 255 dup(0)
 outBuf db 2048 dup(0)
