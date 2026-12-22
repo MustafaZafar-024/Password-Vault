@@ -49,9 +49,7 @@ main proc
  lea si,reqBuf
  call parse_field
  ; field1 now command, SI points after separator or terminator
- lea di,field1
- mov si,di
- ; dispatch using first character and full command comparison
+ ; dispatch using the parsed command
  cmp byte ptr [field1],'L'
  je command_login_or_logout
  cmp byte ptr [field1],'A'
@@ -63,7 +61,7 @@ main proc
  jmp bad_request
 
 command_login_or_logout:
- cmp byte ptr [field1+1],'O'
+ cmp byte ptr [field1+3],'O'
  jne do_login
  ; LOGOUT
  mov byte ptr secBuf+1,0
@@ -256,14 +254,14 @@ read_request proc
  int 21h
  jc rr_done
  mov bx,ax
+ push bx
  mov dx,offset reqBuf
  mov cx,254
  mov ah,3fh
  int 21h
  mov bx,ax
  mov byte ptr reqBuf[bx],0
- mov bx,0
- mov dx,offset reqPath
+ pop bx
  mov ah,3eh
  int 21h
 rr_done:
@@ -571,8 +569,10 @@ append_hex_bytes proc
 ah_loop:
  lodsb
  mov bl,al
- mov cl,4
- shr al,cl
+ shr al,1
+ shr al,1
+ shr al,1
+ shr al,1
  and al,0fh
  call hex_char
  mov al,bl
