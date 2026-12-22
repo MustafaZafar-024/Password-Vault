@@ -271,8 +271,16 @@ rr_done:
 read_request endp
 
 parse_field proc
- ; SI points at next input byte; copies until | or NUL to field1.
+ ; SI points at next input byte; clear destination then copy field.
  push di
+ push cx
+ push ax
+ lea di,field1
+ mov cx,32
+ xor al,al
+ rep stosb
+ pop ax
+ pop cx
  lea di,field1
  mov cx,31
 pf_loop:
@@ -293,6 +301,14 @@ parse_field endp
 parse_next proc
  ; SI already points after the previous delimiter.
  push di
+ push cx
+ push ax
+ lea di,field1
+ mov cx,32
+ xor al,al
+ rep stosb
+ pop ax
+ pop cx
  lea di,field1
  mov cx,31
 pn_loop:
