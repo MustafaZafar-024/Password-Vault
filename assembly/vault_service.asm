@@ -70,6 +70,8 @@ command_login_or_logout:
  call save_security
  jmp finish
 do_login:
+ cmp byte ptr [secBuf],0
+ je login_locked
  call parse_next
  lea si,field1
  lea di,master
