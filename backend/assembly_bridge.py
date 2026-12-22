@@ -137,7 +137,7 @@ def _run_service(request_text):
     dosbox = _dosbox_path()
     REQUEST_FILE.write_text(request_text, encoding="ascii")
     RESPONSE_FILE.unlink(missing_ok=True)
-    mount = str(ROOT).replace("\\\\", "/")
+    mount = str(ROOT).replace("\\", "/")
     commands = [f'mount c "{mount}"', "c:", "cd assembly", "VAULTSV.EXE", "exit"]
     args = [str(dosbox)]
     for command in commands:
