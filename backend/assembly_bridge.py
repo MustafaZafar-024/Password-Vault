@@ -119,6 +119,8 @@ def execute(operation, **fields):
             raise AssemblyBridgeError("Missing field: " + key)
         maximum = 10 if operation == "add" else 31
         value = _field(fields[key], maximum, allow_empty=(operation == "login"))
+        if operation == "add" and value != value.rstrip():
+            raise AssemblyBridgeError("Trailing spaces are not supported in account fields.")
         if operation == "delete" and (not value.isdigit() or int(value) > 4):
             raise AssemblyBridgeError("Invalid account index.")
         parts.append(value)
