@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ASSEMBLY_DIR = ROOT / "assembly"
 REQUEST_FILE = ROOT / "REQUEST.TXT"
 RESPONSE_FILE = ROOT / "RESPONSE.TXT"
-DOSBOX_DEFAULT = Path(r"C:\\Program Files (x86)\\DOSBox-0.74-3\\DOSBox.exe")
+DOSBOX_DEFAULT = Path("C:/Program Files (x86)/DOSBox-0.74-3/DOSBox.exe")
 SERVICE_EXE = ASSEMBLY_DIR / "VAULTSV.EXE"
 _BRIDGE_LOCK = threading.Lock()
 
