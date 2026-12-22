@@ -1,28 +1,35 @@
-# Assembly Integration
+# 8086 Assembly integration
 
-This branch is for moving all password-vault business logic from Python into 8086 Assembly.
+## Architecture
 
-## Target responsibilities
+- Frontend remains unchanged and uses the existing `/api` routes.
+- `backend/server.py` serves the site and forwards API operations to `backend/assembly_bridge.py`.
+- `backend/assembly_bridge.py` is transport only: it writes one request, launches DOSBox, then reads the Assembly-generated JSON response.
+- The 8086 program must own login checks, failed-attempt lockout, validation, CRUD, encryption/decryption, and persistent storage.
 
-- Browser (HTML/CSS/JavaScript): presentation and user input.
-- Python HTTP server: serve the frontend, validate request shape, launch DOSBox, pass request/response files, and translate the Assembly response protocol to HTTP JSON. It must not authenticate users, encrypt/decrypt passwords, or add/view/delete records.
-- 8086 Assembly: master-password verification, attempt/lockout handling, record validation, add/view/delete, XOR + ROL encryption, and ROR + XOR decryption.
-- DOSBox: execute the DOS-compatible Assembly service executable.
+## DOSBox service contract
 
-## Request/response transport
+The bridge expects `assembly/VAULTSV.EXE`. It mounts the repository root as DOSBox drive C:, changes to `C:\\assembly`, and runs that executable.
 
-The bridge will use files in the repository root because DOSBox runs the DOS executable inside a mounted directory:
+Request file in the repository root, one operation per invocation:
 
-- `request.txt`: one operation and its arguments, using a documented delimiter-based protocol.
-- `response.txt`: Assembly-generated status and result data.
-- `data/vault.db`: persistent encrypted records.
-- `data/security.db`: persistent failed-login/lockout state.
+- `LOGIN|master-password`
+- `ADD|account-name|account-password`
+- `VIEW`
+- `DELETE|zero-based-index`
+- `LOGOUT`
 
-The Python layer is only a transport adapter. It must not contain a second implementation of vault rules or cipher routines.
+The Assembly service reads `..\\REQUEST.TXT` and writes a JSON object to `..\\RESPONSE.TXT`. It must preserve encrypted records and lockout state in files under `data`.
 
-## Safety and compatibility
+## Current status — not complete yet
 
-- The current interactive `assembly/vault.asm` and its executable are retained as the working console version.
-- The new service program is separate until it has been compiled with emu8086 and tested in DOSBox.
-- Do not commit real credentials or live password data.
-- DOSBox and emu8086 are Windows-local dependencies; GitHub cannot execute or compile them. The service source and bridge can be reviewed in this repository, but the final executable must be built and tested on the user's Windows machine with emu8086/DOSBox.
+The existing `assembly/vault.asm` is an interactive console program. It is not the request/response service and cannot be renamed to `VAULTSV.EXE`. The separate `assembly/vault_service.asm` source and its persistent-file implementation have not yet been added or tested. The bridge returns a clear error when `VAULTSV.EXE` is absent; it does not fall back to Python vault logic.
+
+## Run after the Assembly service is implemented
+
+1. Compile `assembly/vault_service.asm` in emu8086 and save it as `assembly\\VAULTSV.EXE`.
+2. If DOSBox is not on PATH or at its default path, set `DOSBOX_EXE` to the full DOSBox executable path.
+3. From the repository root run `python backend\\server.py`.
+4. Open `http://127.0.0.1:8000`.
+
+GitHub cannot compile or execute emu8086/DOSBox binaries. The local compile and end-to-end test must be performed on Windows.
