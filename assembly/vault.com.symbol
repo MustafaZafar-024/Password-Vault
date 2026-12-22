@@ -1,0 +1,75 @@
+< THE SYMBOL TABLE >  vault.com  --  emu8086 assembler version: 4.08 
+===================================================================================================
+Name                     	Offset    	Size      	Type      	Segment   
+===================================================================================================
+STACK                    	00000     	-5        	SEGMENT   	(ITSELF)  
+DATA                     	00010     	-5        	SEGMENT   	(ITSELF)  
+MASTER                   	00000     	1         	VAR       	data      
+MSG1                     	00009     	1         	VAR       	data      
+MSG2                     	0002D     	1         	VAR       	data      
+MSG3                     	00047     	1         	VAR       	data      
+MSG4                     	00059     	1         	VAR       	data      
+MSG5                     	0006B     	1         	VAR       	data      
+MENU                     	0007B     	1         	VAR       	data      
+ASKNAME                  	000C6     	1         	VAR       	data      
+ASKPASS                  	000D7     	1         	VAR       	data      
+SAVED                    	000EC     	1         	VAR       	data      
+FULL                     	000FD     	1         	VAR       	data      
+EMPTY                    	0010B     	1         	VAR       	data      
+ASKDELETE                	0011A     	1         	VAR       	data      
+DELETED                  	0013A     	1         	VAR       	data      
+INVALID                  	0014D     	1         	VAR       	data      
+VIEWMSG                  	0015F     	1         	VAR       	data      
+NAMEMSG                  	00173     	1         	VAR       	data      
+PASSMSG                  	0017C     	1         	VAR       	data      
+CIPHERMSG                	00189     	1         	VAR       	data      
+BYE                      	00194     	1         	VAR       	data      
+INPUT                    	0019F     	1         	VAR       	data      
+NAMEBUF                  	001AC     	1         	VAR       	data      
+PASSBUF                  	001B7     	1         	VAR       	data      
+PLAINBUF                 	001C2     	1         	VAR       	data      
+RECORDS                  	001CD     	1         	VAR       	data      
+COUNT                    	00231     	1         	VAR       	data      
+ATTEMPTS                 	00232     	1         	VAR       	data      
+INDEX                    	00233     	1         	VAR       	data      
+CODE                     	00034     	-5        	SEGMENT   	(ITSELF)  
+MAIN                     	00000     	-1        	NEAR      	code      
+MAIN_MENU                	00010     	-1        	LABEL     	code      
+MENU_ADD                 	00031     	-1        	LABEL     	code      
+MENU_VIEW                	00036     	-1        	LABEL     	code      
+MENU_DELETE              	0003B     	-1        	LABEL     	code      
+LOCKED_EXIT              	00040     	-1        	LABEL     	code      
+EXIT_PROGRAM             	00048     	-1        	LABEL     	code      
+LOGIN                    	00052     	-1        	NEAR      	code      
+LOGIN_AGAIN              	00058     	-1        	LABEL     	code      
+LOGIN_SUCCESS            	00085     	-1        	LABEL     	code      
+ADD_ENTRY                	0008E     	-1        	NEAR      	code      
+ADD_START                	0009C     	-1        	LABEL     	code      
+VIEW_ENTRIES             	00110     	-1        	NEAR      	code      
+VIEW_START               	0011E     	-1        	LABEL     	code      
+VIEW_LOOP                	00129     	-1        	LABEL     	code      
+VIEW_CONTINUE            	00133     	-1        	LABEL     	code      
+CIPHER_LOOP              	0018A     	-1        	LABEL     	code      
+DEL_ENTRY                	0019E     	-1        	NEAR      	code      
+DELETE_START             	001AC     	-1        	LABEL     	code      
+DELETE_VALID             	001C4     	-1        	LABEL     	code      
+ENCRYPT                  	001F4     	-1        	NEAR      	code      
+ENCRYPT_LOOP             	001F9     	-1        	LABEL     	code      
+DECRYPT                  	0020C     	-1        	NEAR      	code      
+DECRYPT_LOOP             	00212     	-1        	LABEL     	code      
+COPY_STRING              	00227     	-1        	NEAR      	code      
+COPY_LOOP                	00227     	-1        	LABEL     	code      
+COPY_DONE                	00233     	-1        	LABEL     	code      
+READ_STRING              	00234     	-1        	NEAR      	code      
+READ_CHOICE              	0024F     	-1        	NEAR      	code      
+PRINT                    	0025C     	-1        	NEAR      	code      
+PRINT_FIXED              	00261     	-1        	NEAR      	code      
+PRINT_LOOP               	00261     	-1        	LABEL     	code      
+PRINT_DONE               	0026F     	-1        	LABEL     	code      
+PRINT_HEX                	00270     	-1        	NEAR      	code      
+HEX_DIGIT                	0028B     	-1        	NEAR      	code      
+HEX_NUMBER               	00291     	-1        	LABEL     	code      
+===================================================================================================
+[ 15/12/2026  --  3:46:56 pm ] 
+< END >
+ 

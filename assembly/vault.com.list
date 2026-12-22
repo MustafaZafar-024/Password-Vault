@@ -1,0 +1,695 @@
+EMU8086 GENERATED LISTING. MACHINE CODE <- SOURCE.
+ 
+vault.com -- emu8086 assembler version: 4.08  
+ 
+[ 15/12/2026  --  3:46:56 pm ] 
+ 
+===================================================================================================
+[LINE]     LOC: MACHINE CODE                          SOURCE
+===================================================================================================
+ 
+[   1]        :                                       
+[   2]        :                                       .model small
+[   3]        :                                       .stack 100h
+[   4]        :                                       
+[   5]        :                                       MAXE EQU 5
+[   6]        :                                       NLEN EQU 10
+[   7]        :                                       PLEN EQU 10
+[   8]        :                                       REC EQU 20
+[   9]        :                                       KEY EQU 5Ah
+[  10]        :                                       
+[  11]        :                                       .data
+[  12]        :                                       
+[  13]    0100: 76 61 75 6C 74 31 32 33 00            master db 'vault123',0
+[  14]        :                                       
+[  15]    0109: 0D 0A 3D 3D 3D 3D 3D 20 38 30 38 36   msg1 db 13,10,'===== 8086 PASSWORD VAULT =====',13,10,'$'
+                20 50 41 53 53 57 4F 52 44 20 56 41 
+                55 4C 54 20 3D 3D 3D 3D 3D 0D 0A 24 
+                                                    
+[  16]    012D: 0D 0A 45 6E 74 65 72 20 4D 61 73 74   msg2 db 13,10,'Enter Master Password: $'
+                65 72 20 50 61 73 73 77 6F 72 64 3A 
+                20 24                               
+[  17]    0147: 0D 0A 41 63 63 65 73 73 20 47 72 61   msg3 db 13,10,'Access Granted!$'
+                6E 74 65 64 21 24                   
+[  18]    0159: 0D 0A 57 72 6F 6E 67 20 50 61 73 73   msg4 db 13,10,'Wrong Password!$'
+                77 6F 72 64 21 24                   
+[  19]    016B: 0D 0A 56 61 75 6C 74 20 4C 6F 63 6B   msg5 db 13,10,'Vault Locked!$'
+                65 64 21 24                         
+[  20]        :                                       
+[  21]    017B: 0D 0A 0D 0A 31 2E 20 41 64 64 20 41   menu db 13,10,13,10,'1. Add Account'
+                63 63 6F 75 6E 74                   
+[  22]    018D: 0D 0A 32 2E 20 56 69 65 77 20 41 63   db 13,10,'2. View Accounts'
+                63 6F 75 6E 74 73                   
+[  23]    019F: 0D 0A 33 2E 20 44 65 6C 65 74 65 20   db 13,10,'3. Delete Account'
+                41 63 63 6F 75 6E 74                
+[  24]    01B2: 0D 0A 34 2E 20 45 78 69 74            db 13,10,'4. Exit'
+[  25]    01BB: 0D 0A 43 68 6F 69 63 65 3A 20 24      db 13,10,'Choice: $'
+[  26]        :                                       
+[  27]    01C6: 0D 0A 41 63 63 6F 75 6E 74 20 4E 61   askName db 13,10,'Account Name: $'
+                6D 65 3A 20 24                      
+[  28]    01D7: 0D 0A 41 63 63 6F 75 6E 74 20 50 61   askPass db 13,10,'Account Password: $'
+                73 73 77 6F 72 64 3A 20 24          
+[  29]    01EC: 0D 0A 41 63 63 6F 75 6E 74 20 53 61   saved db 13,10,'Account Saved!$'
+                76 65 64 21 24                      
+[  30]    01FD: 0D 0A 56 61 75 6C 74 20 46 75 6C 6C   full db 13,10,'Vault Full!$'
+                21 24                               
+[  31]    020B: 0D 0A 4E 6F 20 41 63 63 6F 75 6E 74   empty db 13,10,'No Accounts!$'
+                73 21 24                            
+[  32]    021A: 0D 0A 44 65 6C 65 74 65 20 61 63 63   askDelete db 13,10,'Delete account number (1-5): $'
+                6F 75 6E 74 20 6E 75 6D 62 65 72 20 
+                28 31 2D 35 29 3A 20 24             
+[  33]    023A: 0D 0A 41 63 63 6F 75 6E 74 20 44 65   deleted db 13,10,'Account Deleted!$'
+                6C 65 74 65 64 21 24                
+[  34]    024D: 0D 0A 49 6E 76 61 6C 69 64 20 43 68   invalid db 13,10,'Invalid Choice!$'
+                6F 69 63 65 21 24                   
+[  35]    025F: 0D 0A 41 43 43 4F 55 4E 54 20 44 45   viewMsg db 13,10,'ACCOUNT DETAILS',13,10,'$'
+                54 41 49 4C 53 0D 0A 24             
+[  36]    0273: 0D 0A 4E 61 6D 65 3A 20 24            nameMsg db 13,10,'Name: $'
+[  37]    027C: 0D 0A 50 61 73 73 77 6F 72 64 3A 20   passMsg db 13,10,'Password: $'
+                24                                  
+[  38]    0289: 0D 0A 43 69 70 68 65 72 3A 20 24      cipherMsg db 13,10,'Cipher: $'
+[  39]    0294: 0D 0A 47 6F 6F 64 62 79 65 21 24      bye db 13,10,'Goodbye!$'
+[  40]        :                                       
+[  41]    029F: 0B 00 00 00 00 00 00 00 00 00 00 00   input db 11,0,11 dup(0)
+                00                                  
+[  42]    02AC: 00 00 00 00 00 00 00 00 00 00 00      nameBuf db 11 dup(0)
+[  43]    02B7: 00 00 00 00 00 00 00 00 00 00 00      passBuf db 11 dup(0)
+[  44]    02C2: 00 00 00 00 00 00 00 00 00 00 00      plainBuf db 11 dup(0)
+[  45]        :                                       
+[  46]    02CD: 00 00 00 00 00 00 00 00 00 00 00 00   records db MAXE*REC dup(0)
+                00 00 00 00 00 00 00 00 00 00 00 00 
+                00 00 00 00 00 00 00 00 00 00 00 00 
+                00 00 00 00 00 00 00 00 00 00 00 00 
+                00 00 00 00 00 00 00 00 00 00 00 00 
+                00 00 00 00 00 00 00 00 00 00 00 00 
+                00 00 00 00 00 00 00 00 00 00 00 00 
+                00 00 00 00 00 00 00 00 00 00 00 00 
+                00 00 00 00                         
+[  47]        :                                       
+[  48]    0331: 00                                    count db 0
+[  49]    0332: 03                                    attempts db 3
+[  50]    0333: 00                                    index db 0
+[  51]        :                                       
+[  52]        :                                       .code
+[  53]        :                                       
+[  54]    0340:                                       main proc
+[  55]        :                                       
+[  56]    0340: B8 10 00                              mov ax,@data
+[  57]    0343: 8E D8                                 mov ds,ax
+[  58]    0345: 8E C0                                 mov es,ax
+[  59]        :                                       
+[  60]    0347: E8 48 00                              call login
+[  61]        :                                       
+[  62]    034A: 3C 01                                 cmp al,1
+[  63]    034C: 74 02                                 je main_menu
+[  64]        :                                       
+[  65]    034E: EB 30                                 jmp locked_exit
+[  66]        :                                       
+[  67]    0350:                                       main_menu:
+[  68]        :                                       
+[  69]    0350: BA 7B 00                              lea dx,menu
+[  70]    0353: E8 46 02                              call print
+[  71]        :                                       
+[  72]    0356: E8 36 02                              call read_choice
+[  73]        :                                       
+[  74]    0359: 3C 31                                 cmp al,'1'
+[  75]    035B: 74 14                                 je menu_add
+[  76]        :                                       
+[  77]    035D: 3C 32                                 cmp al,'2'
+[  78]    035F: 74 15                                 je menu_view
+[  79]        :                                       
+[  80]    0361: 3C 33                                 cmp al,'3'
+[  81]    0363: 74 16                                 je menu_delete
+[  82]        :                                       
+[  83]    0365: 3C 34                                 cmp al,'4'
+[  84]    0367: 74 1F                                 je exit_program
+[  85]        :                                       
+[  86]    0369: BA 4D 01                              lea dx,invalid
+[  87]    036C: E8 2D 02                              call print
+[  88]        :                                       
+[  89]    036F: EB DF                                 jmp main_menu
+[  90]        :                                       
+[  91]    0371:                                       menu_add:
+[  92]    0371: E8 5A 00                              call add_entry
+[  93]    0374: EB DA                                 jmp main_menu
+[  94]        :                                       
+[  95]    0376:                                       menu_view:
+[  96]    0376: E8 D7 00                              call view_entries
+[  97]    0379: EB D5                                 jmp main_menu
+[  98]        :                                       
+[  99]    037B:                                       menu_delete:
+[ 100]    037B: E8 60 01                              call del_entry
+[ 101]    037E: EB D0                                 jmp main_menu
+[ 102]        :                                       
+[ 103]    0380:                                       locked_exit:
+[ 104]        :                                       
+[ 105]    0380: BA 6B 00                              lea dx,msg5
+[ 106]    0383: E8 16 02                              call print
+[ 107]    0386: EB 00                                 jmp exit_program
+[ 108]        :                                       
+[ 109]    0388:                                       exit_program:
+[ 110]        :                                       
+[ 111]    0388: BA 94 01                              lea dx,bye
+[ 112]    038B: E8 0E 02                              call print
+[ 113]        :                                       
+[ 114]    038E: B4 4C                                 mov ah,4ch
+[ 115]    0390: CD 21                                 int 21h
+[ 116]        :                                       
+[ 117]        :                                       main endp
+[ 118]        :                                       
+[ 119]        :                                       ; LOGIN
+[ 120]        :                                       
+[ 121]    0392:                                       login proc
+[ 122]        :                                       
+[ 123]    0392: BA 09 00                              lea dx,msg1
+[ 124]    0395: E8 04 02                              call print
+[ 125]        :                                       
+[ 126]    0398:                                       login_again:
+[ 127]        :                                       
+[ 128]    0398: BA 2D 00                              lea dx,msg2
+[ 129]    039B: E8 FE 01                              call print
+[ 130]        :                                       
+[ 131]    039E: BA 9F 01                              lea dx,input
+[ 132]    03A1: E8 D0 01                              call read_string
+[ 133]        :                                       
+[ 134]    03A4: BE A1 01                              lea si,input+2
+[ 135]    03A7: BF 00 00                              lea di,master
+[ 136]        :                                       
+[ 137]    03AA: B9 09 00                              mov cx,9
+[ 138]    03AD: F3 A6                                 repe cmpsb
+[ 139]        :                                       
+[ 140]    03AF: 74 14                                 je login_success
+[ 141]        :                                       
+[ 142]    03B1: BA 59 00                              lea dx,msg4
+[ 143]    03B4: E8 E5 01                              call print
+[ 144]        :                                       
+[ 145]    03B7: FE 0E 32 02                           dec attempts
+[ 146]        :                                       
+[ 147]    03BB: 80 3E 32 02 00                        cmp attempts,0
+[ 148]    03C0: 75 D6                                 jne login_again
+[ 149]        :                                       
+[ 150]    03C2: B0 00                                 mov al,0
+[ 151]    03C4: C3                                    ret
+[ 152]        :                                       
+[ 153]    03C5:                                       login_success:
+[ 154]        :                                       
+[ 155]    03C5: BA 47 00                              lea dx,msg3
+[ 156]    03C8: E8 D1 01                              call print
+[ 157]        :                                       
+[ 158]    03CB: B0 01                                 mov al,1
+[ 159]    03CD: C3                                    ret
+[ 160]        :                                       
+[ 161]        :                                       login endp
+[ 162]        :                                       
+[ 163]        :                                       ; ADD ACCOUNT
+[ 164]        :                                       
+[ 165]    03CE:                                       add_entry proc
+[ 166]        :                                       
+[ 167]    03CE: 80 3E 31 02 05                        cmp count,MAXE
+[ 168]    03D3: 72 07                                 jb add_start
+[ 169]        :                                       
+[ 170]    03D5: BA FD 00                              lea dx,full
+[ 171]    03D8: E8 C1 01                              call print
+[ 172]    03DB: C3                                    ret
+[ 173]        :                                       
+[ 174]    03DC:                                       add_start:
+[ 175]        :                                       
+[ 176]    03DC: BF AC 01                              lea di,nameBuf
+[ 177]    03DF: B9 0B 00                              mov cx,11
+[ 178]    03E2: 32 C0                                 xor al,al
+[ 179]    03E4: F3 AA                                 rep stosb
+[ 180]        :                                       
+[ 181]    03E6: BF B7 01                              lea di,passBuf
+[ 182]    03E9: B9 0B 00                              mov cx,11
+[ 183]    03EC: 32 C0                                 xor al,al
+[ 184]    03EE: F3 AA                                 rep stosb
+[ 185]        :                                       
+[ 186]    03F0: BA C6 00                              lea dx,askName
+[ 187]    03F3: E8 A6 01                              call print
+[ 188]        :                                       
+[ 189]    03F6: BA 9F 01                              lea dx,input
+[ 190]    03F9: E8 78 01                              call read_string
+[ 191]        :                                       
+[ 192]    03FC: BE A1 01                              lea si,input+2
+[ 193]    03FF: BF AC 01                              lea di,nameBuf
+[ 194]    0402: B9 0A 00                              mov cx,NLEN
+[ 195]    0405: E8 5F 01                              call copy_string
+[ 196]        :                                       
+[ 197]    0408: BA D7 00                              lea dx,askPass
+[ 198]    040B: E8 8E 01                              call print
+[ 199]        :                                       
+[ 200]    040E: BA 9F 01                              lea dx,input
+[ 201]    0411: E8 60 01                              call read_string
+[ 202]        :                                       
+[ 203]    0414: BE A1 01                              lea si,input+2
+[ 204]    0417: BF B7 01                              lea di,passBuf
+[ 205]    041A: B9 0A 00                              mov cx,PLEN
+[ 206]    041D: E8 47 01                              call copy_string
+[ 207]        :                                       
+[ 208]    0420: A0 31 02                              mov al,count
+[ 209]    0423: B3 14                                 mov bl,REC
+[ 210]    0425: F6 E3                                 mul bl
+[ 211]        :                                       
+[ 212]    0427: BF CD 01                              lea di,records
+[ 213]    042A: 03 F8                                 add di,ax
+[ 214]        :                                       
+[ 215]    042C: BE AC 01                              lea si,nameBuf
+[ 216]    042F: B9 0A 00                              mov cx,NLEN
+[ 217]    0432: F3 A4                                 rep movsb
+[ 218]        :                                       
+[ 219]    0434: BE B7 01                              lea si,passBuf
+[ 220]    0437: B9 0A 00                              mov cx,PLEN
+[ 221]    043A: E8 F7 00                              call encrypt
+[ 222]        :                                       
+[ 223]    043D: BE B7 01                              lea si,passBuf
+[ 224]    0440: B9 0A 00                              mov cx,PLEN
+[ 225]    0443: F3 A4                                 rep movsb
+[ 226]        :                                       
+[ 227]    0445: FE 06 31 02                           inc count
+[ 228]        :                                       
+[ 229]    0449: BA EC 00                              lea dx,saved
+[ 230]    044C: E8 4D 01                              call print
+[ 231]        :                                       
+[ 232]    044F: C3                                    ret
+[ 233]        :                                       
+[ 234]        :                                       add_entry endp
+[ 235]        :                                       
+[ 236]        :                                       ; VIEW ACCOUNTS
+[ 237]        :                                       
+[ 238]    0450:                                       view_entries proc
+[ 239]        :                                       
+[ 240]    0450: 80 3E 31 02 00                        cmp count,0
+[ 241]    0455: 75 07                                 jne view_start
+[ 242]        :                                       
+[ 243]    0457: BA 0B 01                              lea dx,empty
+[ 244]    045A: E8 3F 01                              call print
+[ 245]    045D: C3                                    ret
+[ 246]        :                                       
+[ 247]    045E:                                       view_start:
+[ 248]        :                                       
+[ 249]    045E: BA 5F 01                              lea dx,viewMsg
+[ 250]    0461: E8 38 01                              call print
+[ 251]        :                                       
+[ 252]    0464: C6 06 33 02 00                        mov index,0
+[ 253]        :                                       
+[ 254]    0469:                                       view_loop:
+[ 255]        :                                       
+[ 256]    0469: A0 33 02                              mov al,index
+[ 257]    046C: 3A 06 31 02                           cmp al,count
+[ 258]    0470: 72 01                                 jb view_continue
+[ 259]        :                                       
+[ 260]    0472: C3                                    ret
+[ 261]        :                                       
+[ 262]    0473:                                       view_continue:
+[ 263]        :                                       
+[ 264]    0473: A0 33 02                              mov al,index
+[ 265]    0476: B3 14                                 mov bl,REC
+[ 266]    0478: F6 E3                                 mul bl
+[ 267]        :                                       
+[ 268]    047A: BE CD 01                              lea si,records
+[ 269]    047D: 03 F0                                 add si,ax
+[ 270]        :                                       
+[ 271]    047F: BA 73 01                              lea dx,nameMsg
+[ 272]    0482: E8 17 01                              call print
+[ 273]        :                                       
+[ 274]    0485: B9 0A 00                              mov cx,NLEN
+[ 275]    0488: E8 16 01                              call print_fixed
+[ 276]        :                                       
+[ 277]    048B: A0 33 02                              mov al,index
+[ 278]    048E: B3 14                                 mov bl,REC
+[ 279]    0490: F6 E3                                 mul bl
+[ 280]        :                                       
+[ 281]    0492: BE CD 01                              lea si,records
+[ 282]    0495: 03 F0                                 add si,ax
+[ 283]    0497: 83 C6 0A                              add si,NLEN
+[ 284]        :                                       
+[ 285]    049A: BF C2 01                              lea di,plainBuf
+[ 286]    049D: B9 0A 00                              mov cx,PLEN
+[ 287]    04A0: E8 A9 00                              call decrypt
+[ 288]        :                                       
+[ 289]    04A3: BA 7C 01                              lea dx,passMsg
+[ 290]    04A6: E8 F3 00                              call print
+[ 291]        :                                       
+[ 292]    04A9: BE C2 01                              lea si,plainBuf
+[ 293]    04AC: B9 0A 00                              mov cx,PLEN
+[ 294]    04AF: E8 EF 00                              call print_fixed
+[ 295]        :                                       
+[ 296]    04B2: BA 89 01                              lea dx,cipherMsg
+[ 297]    04B5: E8 E4 00                              call print
+[ 298]        :                                       
+[ 299]    04B8: A0 33 02                              mov al,index
+[ 300]    04BB: B3 14                                 mov bl,REC
+[ 301]    04BD: F6 E3                                 mul bl
+[ 302]        :                                       
+[ 303]    04BF: BE CD 01                              lea si,records
+[ 304]    04C2: 03 F0                                 add si,ax
+[ 305]    04C4: 83 C6 0A                              add si,NLEN
+[ 306]        :                                       
+[ 307]    04C7: B9 0A 00                              mov cx,PLEN
+[ 308]        :                                       
+[ 309]    04CA:                                       cipher_loop:
+[ 310]        :                                       
+[ 311]    04CA: 8A 04                                 mov al,[si]
+[ 312]    04CC: E8 E1 00                              call print_hex
+[ 313]        :                                       
+[ 314]    04CF: B2 20                                 mov dl,' '
+[ 315]    04D1: B4 02                                 mov ah,02h
+[ 316]    04D3: CD 21                                 int 21h
+[ 317]        :                                       
+[ 318]    04D5: 46                                    inc si
+[ 319]    04D6: E2 F2                                 loop cipher_loop
+[ 320]        :                                       
+[ 321]    04D8: FE 06 33 02                           inc index
+[ 322]        :                                       
+[ 323]    04DC: EB 8B                                 jmp view_loop
+[ 324]        :                                       
+[ 325]        :                                       view_entries endp
+[ 326]        :                                       
+[ 327]        :                                       ; DELETE ACCOUNT
+[ 328]        :                                       
+[ 329]    04DE:                                       del_entry proc
+[ 330]        :                                       
+[ 331]    04DE: 80 3E 31 02 00                        cmp count,0
+[ 332]    04E3: 75 07                                 jne delete_start
+[ 333]        :                                       
+[ 334]    04E5: BA 0B 01                              lea dx,empty
+[ 335]    04E8: E8 B1 00                              call print
+[ 336]    04EB: C3                                    ret
+[ 337]        :                                       
+[ 338]    04EC:                                       delete_start:
+[ 339]        :                                       
+[ 340]    04EC: BA 1A 01                              lea dx,askDelete
+[ 341]    04EF: E8 AA 00                              call print
+[ 342]        :                                       
+[ 343]    04F2: E8 9A 00                              call read_choice
+[ 344]        :                                       
+[ 345]    04F5: 2C 31                                 sub al,'1'
+[ 346]        :                                       
+[ 347]    04F7: 3A 06 31 02                           cmp al,count
+[ 348]    04FB: 72 07                                 jb delete_valid
+[ 349]        :                                       
+[ 350]    04FD: BA 4D 01                              lea dx,invalid
+[ 351]    0500: E8 99 00                              call print
+[ 352]    0503: C3                                    ret
+[ 353]        :                                       
+[ 354]    0504:                                       delete_valid:
+[ 355]        :                                       
+[ 356]    0504: A2 33 02                              mov index,al
+[ 357]        :                                       
+[ 358]    0507: A0 31 02                              mov al,count
+[ 359]    050A: FE C8                                 dec al
+[ 360]    050C: 2A 06 33 02                           sub al,index
+[ 361]        :                                       
+[ 362]    0510: B3 14                                 mov bl,REC
+[ 363]    0512: F6 E3                                 mul bl
+[ 364]    0514: 8B C8                                 mov cx,ax
+[ 365]        :                                       
+[ 366]    0516: A0 33 02                              mov al,index
+[ 367]    0519: B3 14                                 mov bl,REC
+[ 368]    051B: F6 E3                                 mul bl
+[ 369]        :                                       
+[ 370]    051D: BF CD 01                              lea di,records
+[ 371]    0520: 03 F8                                 add di,ax
+[ 372]        :                                       
+[ 373]    0522: 8B F7                                 mov si,di
+[ 374]    0524: 83 C6 14                              add si,REC
+[ 375]        :                                       
+[ 376]    0527: F3 A4                                 rep movsb
+[ 377]        :                                       
+[ 378]    0529: FE 0E 31 02                           dec count
+[ 379]        :                                       
+[ 380]    052D: BA 3A 01                              lea dx,deleted
+[ 381]    0530: E8 69 00                              call print
+[ 382]        :                                       
+[ 383]    0533: C3                                    ret
+[ 384]        :                                       
+[ 385]        :                                       del_entry endp
+[ 386]        :                                       
+[ 387]        :                                       ; ENCRYPT PASSWORD
+[ 388]        :                                       
+[ 389]    0534:                                       encrypt proc
+[ 390]        :                                       
+[ 391]    0534: 50                                    push ax
+[ 392]    0535: 51                                    push cx
+[ 393]    0536: 56                                    push si
+[ 394]        :                                       
+[ 395]    0537: 8A E1                                 mov ah,cl
+[ 396]        :                                       
+[ 397]    0539:                                       encrypt_loop:
+[ 398]        :                                       
+[ 399]    0539: 8A 04                                 mov al,[si]
+[ 400]    053B: 34 5A                                 xor al,KEY
+[ 401]        :                                       
+[ 402]    053D: B1 03                                 mov cl,3
+[ 403]    053F: D2 C0                                 rol al,cl
+[ 404]        :                                       
+[ 405]    0541: 88 04                                 mov [si],al
+[ 406]        :                                       
+[ 407]    0543: 46                                    inc si
+[ 408]        :                                       
+[ 409]    0544: FE CC                                 dec ah
+[ 410]    0546: 75 F1                                 jnz encrypt_loop
+[ 411]        :                                       
+[ 412]    0548: 5E                                    pop si
+[ 413]    0549: 59                                    pop cx
+[ 414]    054A: 58                                    pop ax
+[ 415]        :                                       
+[ 416]    054B: C3                                    ret
+[ 417]        :                                       
+[ 418]        :                                       encrypt endp
+[ 419]        :                                       
+[ 420]        :                                       ; DECRYPT PASSWORD
+[ 421]        :                                       
+[ 422]    054C:                                       decrypt proc
+[ 423]        :                                       
+[ 424]    054C: 50                                    push ax
+[ 425]    054D: 51                                    push cx
+[ 426]    054E: 56                                    push si
+[ 427]    054F: 57                                    push di
+[ 428]        :                                       
+[ 429]    0550: 8A E1                                 mov ah,cl
+[ 430]        :                                       
+[ 431]    0552:                                       decrypt_loop:
+[ 432]        :                                       
+[ 433]    0552: 8A 04                                 mov al,[si]
+[ 434]        :                                       
+[ 435]    0554: B1 03                                 mov cl,3
+[ 436]    0556: D2 C8                                 ror al,cl
+[ 437]        :                                       
+[ 438]    0558: 34 5A                                 xor al,KEY
+[ 439]        :                                       
+[ 440]    055A: 88 05                                 mov [di],al
+[ 441]        :                                       
+[ 442]    055C: 46                                    inc si
+[ 443]    055D: 47                                    inc di
+[ 444]        :                                       
+[ 445]    055E: FE CC                                 dec ah
+[ 446]    0560: 75 F0                                 jnz decrypt_loop
+[ 447]        :                                       
+[ 448]    0562: 5F                                    pop di
+[ 449]    0563: 5E                                    pop si
+[ 450]    0564: 59                                    pop cx
+[ 451]    0565: 58                                    pop ax
+[ 452]        :                                       
+[ 453]    0566: C3                                    ret
+[ 454]        :                                       
+[ 455]        :                                       decrypt endp
+[ 456]        :                                       
+[ 457]        :                                       ; COPY STRING
+[ 458]        :                                       
+[ 459]    0567:                                       copy_string proc
+[ 460]        :                                       
+[ 461]    0567:                                       copy_loop:
+[ 462]        :                                       
+[ 463]    0567: 8A 04                                 mov al,[si]
+[ 464]    0569: 88 05                                 mov [di],al
+[ 465]        :                                       
+[ 466]    056B: 46                                    inc si
+[ 467]    056C: 47                                    inc di
+[ 468]        :                                       
+[ 469]    056D: 3C 00                                 cmp al,0
+[ 470]    056F: 74 02                                 je copy_done
+[ 471]        :                                       
+[ 472]    0571: E2 F4                                 loop copy_loop
+[ 473]        :                                       
+[ 474]    0573:                                       copy_done:
+[ 475]        :                                       
+[ 476]    0573: C3                                    ret
+[ 477]        :                                       
+[ 478]        :                                       copy_string endp
+[ 479]        :                                       
+[ 480]        :                                       ; READ STRING
+[ 481]        :                                       
+[ 482]    0574:                                       read_string proc
+[ 483]        :                                       
+[ 484]    0574: 53                                    push bx
+[ 485]        :                                       
+[ 486]    0575: 8B DA                                 mov bx,dx
+[ 487]    0577: C6 07 0B                              mov byte ptr [bx],11
+[ 488]        :                                       
+[ 489]    057A: B4 0A                                 mov ah,0ah
+[ 490]    057C: CD 21                                 int 21h
+[ 491]        :                                       
+[ 492]    057E: 33 C0                                 xor ax,ax
+[ 493]    0580: 8A 47 01                              mov al,[bx+1]
+[ 494]        :                                       
+[ 495]    0583: 8B F3                                 mov si,bx
+[ 496]    0585: 03 F0                                 add si,ax
+[ 497]    0587: 83 C6 02                              add si,2
+[ 498]        :                                       
+[ 499]    058A: C6 04 00                              mov byte ptr [si],0
+[ 500]        :                                       
+[ 501]    058D: 5B                                    pop bx
+[ 502]    058E: C3                                    ret
+[ 503]        :                                       
+[ 504]        :                                       read_string endp
+[ 505]        :                                       
+[ 506]        :                                       ; READ MENU CHOICE
+[ 507]        :                                       
+[ 508]    058F:                                       read_choice proc
+[ 509]        :                                       
+[ 510]    058F: B4 01                                 mov ah,01h
+[ 511]    0591: CD 21                                 int 21h
+[ 512]        :                                       
+[ 513]    0593: 8A D8                                 mov bl,al
+[ 514]        :                                       
+[ 515]    0595: B4 01                                 mov ah,01h
+[ 516]    0597: CD 21                                 int 21h
+[ 517]        :                                       
+[ 518]    0599: 8A C3                                 mov al,bl
+[ 519]        :                                       
+[ 520]    059B: C3                                    ret
+[ 521]        :                                       
+[ 522]        :                                       read_choice endp
+[ 523]        :                                       
+[ 524]        :                                       ; PRINT MESSAGE
+[ 525]        :                                       
+[ 526]    059C:                                       print proc
+[ 527]        :                                       
+[ 528]    059C: B4 09                                 mov ah,09h
+[ 529]    059E: CD 21                                 int 21h
+[ 530]        :                                       
+[ 531]    05A0: C3                                    ret
+[ 532]        :                                       
+[ 533]        :                                       print endp
+[ 534]        :                                       
+[ 535]        :                                       ; PRINT FIXED STRING
+[ 536]        :                                       
+[ 537]    05A1:                                       print_fixed proc
+[ 538]        :                                       
+[ 539]    05A1:                                       print_loop:
+[ 540]        :                                       
+[ 541]    05A1: 8A 14                                 mov dl,[si]
+[ 542]        :                                       
+[ 543]    05A3: 80 FA 00                              cmp dl,0
+[ 544]    05A6: 74 07                                 je print_done
+[ 545]        :                                       
+[ 546]    05A8: B4 02                                 mov ah,02h
+[ 547]    05AA: CD 21                                 int 21h
+[ 548]        :                                       
+[ 549]    05AC: 46                                    inc si
+[ 550]    05AD: E2 F2                                 loop print_loop
+[ 551]        :                                       
+[ 552]    05AF:                                       print_done:
+[ 553]        :                                       
+[ 554]    05AF: C3                                    ret
+[ 555]        :                                       
+[ 556]        :                                       print_fixed endp
+[ 557]        :                                       
+[ 558]        :                                       ; PRINT HEX BYTE
+[ 559]        :                                       
+[ 560]    05B0:                                       print_hex proc
+[ 561]        :                                       
+[ 562]    05B0: 50                                    push ax
+[ 563]    05B1: 53                                    push bx
+[ 564]        :                                       
+[ 565]    05B2: 8A D8                                 mov bl,al
+[ 566]        :                                       
+[ 567]    05B4: D0 E8                                 shr al,1
+[ 568]    05B6: D0 E8                                 shr al,1
+[ 569]    05B8: D0 E8                                 shr al,1
+[ 570]    05BA: D0 E8                                 shr al,1
+[ 571]        :                                       
+[ 572]    05BC: 24 0F                                 and al,0Fh
+[ 573]    05BE: E8 0A 00                              call hex_digit
+[ 574]        :                                       
+[ 575]    05C1: 8A C3                                 mov al,bl
+[ 576]    05C3: 24 0F                                 and al,0Fh
+[ 577]    05C5: E8 03 00                              call hex_digit
+[ 578]        :                                       
+[ 579]    05C8: 5B                                    pop bx
+[ 580]    05C9: 58                                    pop ax
+[ 581]        :                                       
+[ 582]    05CA: C3                                    ret
+[ 583]        :                                       
+[ 584]        :                                       print_hex endp
+[ 585]        :                                       
+[ 586]        :                                       ; HEX DIGIT
+[ 587]        :                                       
+[ 588]    05CB:                                       hex_digit proc
+[ 589]        :                                       
+[ 590]    05CB: 3C 09                                 cmp al,9
+[ 591]    05CD: 76 02                                 jbe hex_number
+[ 592]        :                                       
+[ 593]    05CF: 04 07                                 add al,7
+[ 594]        :                                       
+[ 595]    05D1:                                       hex_number:
+[ 596]        :                                       
+[ 597]    05D1: 04 30                                 add al,'0'
+[ 598]        :                                       
+[ 599]    05D3: 8A D0                                 mov dl,al
+[ 600]    05D5: B4 02                                 mov ah,02h
+[ 601]    05D7: CD 21                                 int 21h
+[ 602]        :                                       
+[ 603]    05D9: C3                                    ret
+[ 604]        :                                       
+[ 605]        :                                       hex_digit endp
+[ 606]        :                                       
+[ 607]        :                                       end main
+[ 608]        :                                       
+[ 609]        :                                       
+ 
+===================================================================================================
+ 
+EXE HEADER - bytes from 0000 to 01FF inclusive.
+
+0000: 4D      -   exe signature (M)
+0001: 5A      -   exe signature (Z)
+0002: DA      -   bytes on last page (l.byte)
+0003: 01      -   bytes on last page (h.byte)
+0004: 04      -   512 byte pages in file (l.byte)
+0005: 00      -   512 byte pages in file (h.byte)
+0006: 01      -   relocations (l.byte)
+0007: 00      -   relocations (h.byte)
+0008: 20      -   paragraphs in header (l.byte)
+0009: 00      -   paragraphs in header (h.byte)
+000A: 00      -   minimum memory (l.byte)
+000B: 00      -   minimum memory (h.byte)
+000C: FF      -   maximum memory (l.byte)
+000D: FF      -   maximum memory (h.byte)
+000E: 00      -   SS - stack segment (l.byte)
+000F: 00      -   SS - stack segment (h.byte)
+0010: 00      -   SP - stack pointer (l.byte)
+0011: 01      -   SP - stack pointer (h.byte)
+0012: 10      -   check sum (l.byte)
+0013: B2      -   check sum (h.byte)
+0014: 00      -   IP - instruction pointer (l.byte)
+0015: 00      -   IP - instruction pointer (h.byte)
+0016: 34      -   CS - code segment (l.byte)
+0017: 00      -   CS - code segment (h.byte)
+0018: 1E      -   relocation table adress (l.byte)
+0019: 00      -   relocation table adress (h.byte)
+001A: 00      -   overlay number (l.byte)
+001B: 00      -   overlay number (h.byte)
+001C: 01      -   signature (l.byte)
+001D: 00      -   signature (h.byte)
+001E: 01      -   relocation table - offset inside segment (l.byte)
+001F: 00      -   relocation table - offset inside segment (h.byte)
+0020: 34      -   relocation table - segment anchor (l.byte)
+0021: 00      -   relocation table - segment anchor (h.byte)
+0022 to 01FF  -   reserved relocation area  (00) 
+
+
+
+
+===================================================================================================
