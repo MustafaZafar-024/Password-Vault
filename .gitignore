@@ -1,0 +1,10 @@
+# Local DOSBox / Assembly runtime artifacts
+REQUEST.TXT
+RESPONSE.TXT
+DATA.DAT
+SECURITY.DAT
+assembly/VAULTSV.EXE
+
+# Python
+__pycache__/
+*.py[cod]
