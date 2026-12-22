@@ -1,4 +1,4 @@
-; BookLoop-style request/response 8086 service for Password Vault
+; Request/response 8086 service for the Password Vault
 ; Compile with emu8086 as EXE and save as assembly\VAULTSV.EXE.
 ; Request: LOGIN|password / ADD|name|password / VIEW / DELETE|index / LOGOUT
 ; Response is a pipe-delimited transport record; Python only converts it to JSON.
