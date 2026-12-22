@@ -64,7 +64,7 @@ command_login_or_logout:
  cmp byte ptr [field1+3],'O'
  jne do_login
  ; LOGOUT
- mov byte ptr secBuf+1,0
+ mov byte ptr [secBuf+1],0
  lea si,msgLOG
  call set_output
  call save_security
@@ -76,7 +76,7 @@ do_login:
  call strings_equal
  cmp al,1
  je login_good
- cmp byte ptr secBuf,0
+ cmp byte ptr [secBuf],0
  je login_locked
  dec byte ptr secBuf
  lea si,msgWRONG
@@ -86,7 +86,7 @@ do_login:
  call append_number
  call append_pipe
  mov al,0
- cmp byte ptr secBuf,0
+ cmp byte ptr [secBuf],0
  jne login_not_locked
  inc al
 login_not_locked:
@@ -104,15 +104,15 @@ login_locked:
  call append_number
  jmp finish
 login_good:
- mov byte ptr secBuf,3
- mov byte ptr secBuf+1,1
+ mov byte ptr [secBuf],3
+ mov byte ptr [secBuf+1],1
  lea si,msgLOGIN
  call set_output
  call save_security
  jmp finish
 
 command_add:
- cmp byte ptr secBuf+1,1
+ cmp byte ptr [secBuf+1],1
  jne not_authenticated
  mov al,dbBuf
  cmp al,MAXE
@@ -154,7 +154,7 @@ command_add:
  jmp finish
 
 command_view:
- cmp byte ptr secBuf+1,1
+ cmp byte ptr [secBuf+1],1
  jne not_authenticated
  xor bx,bx
  mov bl,dbBuf
@@ -199,7 +199,7 @@ view_done:
  jmp finish
 
 command_delete:
- cmp byte ptr secBuf+1,1
+ cmp byte ptr [secBuf+1],1
  jne not_authenticated
  call parse_next
  mov al,field1
@@ -260,7 +260,7 @@ read_request proc
  mov ah,3fh
  int 21h
  mov bx,ax
- mov byte ptr reqBuf[bx],0
+ mov byte ptr [reqBuf+bx],0
  pop bx
  mov ah,3eh
  int 21h
@@ -440,7 +440,7 @@ load_database proc
  int 21h
  ret
 db_empty:
- mov byte ptr dbBuf,0
+ mov byte ptr [dbBuf],0
  ret
 load_database endp
 
@@ -462,8 +462,8 @@ sd_done:
 save_database endp
 
 load_security proc
- mov byte ptr secBuf,3
- mov byte ptr secBuf+1,0
+ mov byte ptr [secBuf],3
+ mov byte ptr [secBuf+1],0
  mov dx,offset secPath
  mov ax,3d00h
  int 21h
